@@ -348,3 +348,27 @@ function lecturevideos_reset_userdata($data): array {
     return [['component' => get_string('modulenameplural', 'lecturevideos'),
         'item' => get_string('resetprogress', 'lecturevideos'), 'error' => false]];
 }
+
+/**
+ * Adds "Video insights" to the course navigation (the course "More" menu) for teachers.
+ *
+ * @param navigation_node $navigation the course node
+ * @param stdClass $course
+ * @param context_course $context
+ */
+function lecturevideos_extend_navigation_course(navigation_node $navigation, stdClass $course, context_course $context): void {
+    if (!has_capability('mod/lecturevideos:viewreport', $context)) {
+        return;
+    }
+    if (!get_fast_modinfo($course)->get_instances_of('lecturevideos')) {
+        return;
+    }
+    $navigation->add(
+        get_string('insights', 'lecturevideos'),
+        new moodle_url('/mod/lecturevideos/insights.php', ['id' => $course->id]),
+        navigation_node::TYPE_SETTING,
+        null,
+        'lecturevideosinsights',
+        new pix_icon('i/report', '')
+    );
+}

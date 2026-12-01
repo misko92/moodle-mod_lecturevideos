@@ -21,7 +21,7 @@
 
     Example context (json):
     {
-        "name": "Videos Lecture 01", "backurl": "#", "hasstudents": true, "trackcompletion": true,
+        "name": "Videos Lecture 01", "backurl": "#", "insightsurl": "#", "hasstudents": true, "trackcompletion": true,
         "summary": "1 of 2 students complete",
         "students": [{"userid": 9, "fullname": "Test Student", "overall": 40, "watchedcount": 1, "videocount": 2,
             "trackcompletion": true, "complete": false, "lastwatched": "18/11/26, 12:04", "notstarted": false,
@@ -39,6 +39,7 @@
         <div class="d-flex gap-2">
             <button type="button" class="btn btn-outline-secondary btn-sm" data-action="expand-all">{{#str}}expandall{{/str}}</button>
             <button type="button" class="btn btn-outline-secondary btn-sm" data-action="collapse-all">{{#str}}collapseall{{/str}}</button>
+            <a class="btn btn-outline-secondary btn-sm" href="{{insightsurl}}">{{#str}}insights, lecturevideos{{/str}}</a>
             <a class="btn btn-secondary btn-sm" href="{{backurl}}">{{#str}}back, lecturevideos{{/str}}</a>
         </div>
     </div>

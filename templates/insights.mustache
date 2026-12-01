@@ -1,0 +1,130 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template mod_lecturevideos/insights
+
+    Course-wide anonymous viewing statistics: tiles, students per day, one expandable block per activity.
+
+    Example context (json):
+    {
+        "students": 30, "csvurl": "#", "hasactivities": true, "hasdaily": true, "dailymax": 13,
+        "tiles": [{"value": "13 / 30", "label": "Students who watched"}],
+        "daily": [{"height": 100, "count": 13, "label": "Monday, 30 November 2026", "short": "30", "weekend": false}],
+        "activities": [{"name": "Videos Lecture 01", "url": "#", "reporturl": "#", "viewers": 12, "viewerpercent": 40,
+            "watchtime": "3 hours 2 mins", "lastwatched": "30/11/26, 20:14", "videocount": 1, "unwatched": false,
+            "videos": [{"title": "1.01 History of the Atom", "length": "7:15", "viewers": 12, "viewerpercent": 40,
+                "reachedmin": 9, "avgpercent": 81, "watchtime": "1 hour 20 mins", "rewatch": "1.3×", "halfway": "5:40",
+                "hascurve": true, "curvesummary": "Still watching at 25%: 90%",
+                "bars": [{"height": 100, "label": "0:00: 100% of viewers"}]}]}]
+    }
+}}
+<div class="mod-lecturevideos-insights">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h2 class="h4 mb-1">{{#str}}insights, lecturevideos{{/str}}</h2>
+            <div class="text-muted small">{{#str}}insightsintro, lecturevideos, {{students}}{{/str}}</div>
+        </div>
+        {{#hasactivities}}<a class="btn btn-outline-secondary btn-sm" href="{{csvurl}}">{{#str}}downloadcsv, lecturevideos{{/str}}</a>{{/hasactivities}}
+    </div>
+
+    {{^hasactivities}}<div class="alert alert-info">{{#str}}noactivities, lecturevideos{{/str}}</div>{{/hasactivities}}
+    {{#hasactivities}}
+    <div class="lvi-tiles mb-4">
+        {{#tiles}}
+        <div class="lvi-tile">
+            <div class="lvi-tile-value">{{value}}</div>
+            <div class="lvi-tile-label small text-muted">{{label}}</div>
+        </div>
+        {{/tiles}}
+    </div>
+
+    {{#hasdaily}}
+    <h3 class="h5">{{#str}}dailyheading, lecturevideos{{/str}}</h3>
+    <div class="lvi-daily mb-4" role="list" aria-label="{{#str}}dailyheading, lecturevideos{{/str}}">
+        {{#daily}}
+        <div class="lvi-day{{#weekend}} lvi-weekend{{/weekend}}" role="listitem" title="{{label}}: {{count}}">
+            <span class="visually-hidden">{{label}}: {{count}}</span>
+            <span class="lvi-day-count small" aria-hidden="true">{{#count}}{{count}}{{/count}}</span>
+            <span class="lvi-day-bar" style="height: {{height}}%" aria-hidden="true"></span>
+            <span class="lvi-day-label small text-muted" aria-hidden="true">{{short}}</span>
+        </div>
+        {{/daily}}
+    </div>
+    {{/hasdaily}}
+
+    <h3 class="h5">{{#str}}activitiesheading, lecturevideos{{/str}}</h3>
+    <p class="small text-muted">{{#str}}curvehelp, lecturevideos{{/str}}</p>
+    <div class="list-group">
+        {{#activities}}
+        <details class="list-group-item lvi-activity">
+            <summary class="lvi-summary">
+                <span class="lvi-name">
+                    <span class="fw-semibold">{{name}}</span>
+                    <span class="progress lvr-overall" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                          aria-valuenow="{{viewerpercent}}" aria-label="{{#str}}tileviewers, lecturevideos{{/str}}">
+                        <span class="progress-bar" style="width: {{viewerpercent}}%"></span>
+                    </span>
+                </span>
+                <span class="small">
+                    <span class="fw-semibold">{{#str}}viewerscount, lecturevideos, {"viewers": {{viewers}}, "percent": {{viewerpercent}} }{{/str}}</span>
+                    <span class="text-muted">· {{watchtime}}</span>
+                </span>
+                <span class="small text-muted">{{#unwatched}}{{#str}}notstarted, lecturevideos{{/str}}{{/unwatched}}{{^unwatched}}{{lastwatched}}{{/unwatched}}</span>
+            </summary>
+            <div class="table-responsive">
+            <table class="table table-sm lvi-videos mt-2 mb-1">
+                <thead>
+                <tr>
+                    <th scope="col">{{#str}}videotitle, lecturevideos{{/str}}</th>
+                    <th scope="col">{{#str}}colviewers, lecturevideos{{/str}}</th>
+                    <th scope="col">{{#str}}colreachedmin, lecturevideos{{/str}}</th>
+                    <th scope="col">{{#str}}colavgpercent, lecturevideos{{/str}}</th>
+                    <th scope="col" class="lvi-col-curve">{{#str}}colcurve, lecturevideos{{/str}}</th>
+                    <th scope="col">{{#str}}colhalfway, lecturevideos{{/str}}</th>
+                    <th scope="col">{{#str}}watchtime, lecturevideos{{/str}}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {{#videos}}
+                <tr>
+                    <td>{{title}} <span class="text-muted small">{{length}}</span></td>
+                    <td class="text-nowrap">{{viewers}} <span class="text-muted small">({{viewerpercent}}%)</span></td>
+                    <td>{{reachedmin}}</td>
+                    <td>{{#viewers}}{{avgpercent}}%{{/viewers}}{{^viewers}}–{{/viewers}}</td>
+                    <td class="lvi-col-curve">
+                        {{#hascurve}}
+                        <span class="lvi-curve" role="img" aria-label="{{curvesummary}}">
+                            {{#bars}}<span style="height: {{height}}%" title="{{label}}"></span>{{/bars}}
+                        </span>
+                        {{/hascurve}}
+                    </td>
+                    <td>{{#halfway}}{{halfway}}{{/halfway}}{{^halfway}}{{#hascurve}}{{#str}}halfwaynever, lecturevideos{{/str}}{{/hascurve}}{{/halfway}}</td>
+                    <td class="text-nowrap">{{watchtime}} <span class="text-muted small">{{rewatch}}</span></td>
+                </tr>
+                {{/videos}}
+                </tbody>
+            </table>
+            </div>
+            <div class="small mb-1">
+                <a href="{{url}}">{{#str}}openactivity, lecturevideos{{/str}}</a> ·
+                <a href="{{reporturl}}">{{#str}}viewreport, lecturevideos{{/str}}</a>
+            </div>
+        </details>
+        {{/activities}}
+    </div>
+    {{/hasactivities}}
+</div>

@@ -25,6 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['actions'] = 'Acciones';
+$string['activitiesheading'] = 'Por actividad';
 $string['addvideo'] = 'Agregar video';
 $string['allowseek'] = 'Permitir adelantar a partes aún no vistas';
 $string['back'] = 'Volver';
@@ -32,6 +33,11 @@ $string['captionfiles'] = 'Subtítulos';
 $string['captionfiles_help'] = 'Archivos de subtítulos WebVTT (.vtt), uno por idioma. Nombre cada archivo según su idioma: **en.vtt** para inglés, **es.vtt** para español (o es_mx.vtt).
 
 Los estudiantes cuyo idioma de Moodle es el español ven los subtítulos en español desde el principio. Cualquiera puede activar, desactivar o cambiar el idioma de los subtítulos con el botón CC del reproductor.';
+$string['colavgpercent'] = 'Promedio visto';
+$string['colcurve'] = 'Siguen viendo';
+$string['colhalfway'] = 'La mitad se fue en';
+$string['colreachedmin'] = 'Llegaron al mínimo';
+$string['colviewers'] = 'Espectadores';
 $string['complete'] = 'Completado';
 $string['completiondetail:each'] = 'Ver al menos el {$a}% de cada video';
 $string['completiondetail:percent'] = 'Alcanzar al menos un {$a}% de progreso promedio en los videos';
@@ -45,6 +51,11 @@ $string['completionpercent_help'] = 'Solo cuentan las partes de un video que rea
 
 Por redondeo se suele perder alrededor del 1% al final de un video, así que no se recomienda el 100%.';
 $string['confirmdeletevideo'] = '¿Eliminar el video "{$a}" y todo el progreso guardado para él?';
+$string['curvebar'] = '{$a->at}: {$a->percent}% de los espectadores';
+$string['curvehelp'] = 'Espectadores = estudiantes que vieron alguna parte del video. «Siguen viendo» muestra, para cada tramo del video, qué parte de esos espectadores lo vio (como la retención de audiencia de YouTube); una caída en medio marca una parte que muchos saltaron, un repunte una parte a la que volvieron. «La mitad se fue en» es el punto donde menos de la mitad de los espectadores sigue viendo. El tiempo incluye repeticiones; «1,4×» significa que las partes se vieron unas 1,4 veces en promedio.';
+$string['curvesummary'] = 'Parte de los espectadores que sigue viendo: {$a->q1}% a un cuarto, {$a->q2}% a la mitad, {$a->q3}% a tres cuartos, {$a->end}% al final';
+$string['dailyheading'] = 'Estudiantes que abrieron una actividad de videos, por día';
+$string['downloadcsv'] = 'Descargar CSV (sin nombres)';
 $string['duration'] = 'Duración';
 $string['editvideo'] = 'Editar video';
 $string['enabled'] = 'Activado';
@@ -52,6 +63,9 @@ $string['errorcaptionname'] = '"{$a}": nombre los archivos de subtítulos según
 $string['errorpercent'] = 'Introduzca un porcentaje del 1 al 100.';
 $string['gotochoose'] = '¿Qué video?';
 $string['gotonotfound'] = 'Este video todavía no forma parte de su curso. Pregunte a su profesor si lo necesita.';
+$string['halfwaynever'] = 'Nunca';
+$string['insights'] = 'Estadísticas de videos';
+$string['insightsintro'] = 'Totales anónimos de los {$a} estudiantes de este curso (sin contar a los profesores).';
 $string['invalidtrackingdata'] = 'Datos de seguimiento del video no válidos.';
 $string['lastwatched'] = 'Visto por última vez';
 $string['lecturevideos:addinstance'] = 'Agregar una nueva actividad Videos de clase';
@@ -71,6 +85,7 @@ $string['nostudents'] = 'Todavía no hay estudiantes inscritos.';
 $string['notcomplete'] = 'Todavía no';
 $string['notstarted'] = 'Sin empezar';
 $string['novideos'] = 'Todavía no se han agregado videos.';
+$string['openactivity'] = 'Abrir la actividad';
 $string['overallprogress'] = 'Progreso general';
 $string['partswatched'] = 'Partes vistas';
 $string['playlistsettings'] = 'Reproducción';
@@ -94,10 +109,15 @@ $string['resetprogress'] = 'Eliminar todo el progreso de los videos';
 $string['resumeautomatic'] = 'Continuar donde lo dejó el estudiante';
 $string['resumefromstart'] = 'Empezar siempre desde el principio';
 $string['resumeplayback'] = 'Reanudar la reproducción';
+$string['rewatchfactor'] = '{$a}×';
 $string['sequential'] = 'Los videos deben verse en orden';
 $string['statuscompleted'] = 'Visto';
 $string['statuslocked'] = 'Bloqueado';
 $string['student'] = 'Estudiante';
+$string['tileactiveweek'] = 'Estudiantes que vieron videos en los últimos 7 días';
+$string['tilereachedmin'] = 'Videos vistos hasta el mínimo (todos los estudiantes)';
+$string['tileviewers'] = 'Estudiantes que vieron videos';
+$string['tilewatchtime'] = 'Tiempo total de reproducción';
 $string['videodeleted'] = 'Video eliminado.';
 $string['videodescription'] = 'Descripción';
 $string['videofile'] = 'Archivo de video';
@@ -107,6 +127,7 @@ $string['videoprogress'] = 'Este video';
 $string['videosaved'] = 'Video guardado.';
 $string['videoswatched'] = '{$a->done} de {$a->total} videos vistos';
 $string['videotitle'] = 'Título del video';
+$string['viewerscount'] = '{$a->viewers} espectadores ({$a->percent}%)';
 $string['viewreport'] = 'Informe de progreso';
 $string['watchedparts'] = 'Verde = partes que ya ha visto';
 $string['watchtime'] = 'Tiempo dedicado';

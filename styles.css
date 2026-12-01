@@ -169,3 +169,99 @@
     bottom: 0;
     background: var(--bs-success, #198754);
 }
+
+/* Video insights (course-wide). */
+.mod-lecturevideos-insights .lvi-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: .75rem;
+}
+.mod-lecturevideos-insights .lvi-tile {
+    padding: .75rem 1rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: .5rem;
+}
+.mod-lecturevideos-insights .lvi-tile-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.mod-lecturevideos-insights .lvi-daily {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    height: 9rem;
+    max-width: 48rem;
+}
+.mod-lecturevideos-insights .lvi-day {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+}
+.mod-lecturevideos-insights .lvi-day-bar {
+    display: block;
+    width: 100%;
+    max-height: calc(100% - 2.6rem);
+    border-radius: 2px 2px 0 0;
+    background: var(--bs-primary, #0f6cbf);
+}
+.mod-lecturevideos-insights .lvi-weekend .lvi-day-label {
+    opacity: .5;
+}
+.mod-lecturevideos-insights .lvi-day-count,
+.mod-lecturevideos-insights .lvi-day-label {
+    font-size: .7rem;
+    line-height: 1.3rem;
+}
+.mod-lecturevideos-insights .lvi-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem 1.25rem;
+    cursor: pointer;
+    list-style: none;
+}
+.mod-lecturevideos-insights .lvi-summary::-webkit-details-marker {
+    display: none;
+}
+.mod-lecturevideos-insights .lvi-summary::before {
+    content: "▸";
+    width: 1em;
+    color: var(--bs-secondary-color, #6c757d);
+    transition: transform .15s;
+}
+.mod-lecturevideos-insights details[open] > .lvi-summary::before {
+    transform: rotate(90deg);
+}
+.mod-lecturevideos-insights .lvi-name {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    flex: 1 1 14rem;
+    min-width: 12rem;
+}
+.mod-lecturevideos-insights .lvr-overall {
+    display: flex;
+    height: 8px;
+    max-width: 22rem;
+}
+.mod-lecturevideos-insights .lvi-col-curve {
+    width: 30%;
+    min-width: 9rem;
+}
+.mod-lecturevideos-insights .lvi-curve {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    height: 28px;
+    padding-bottom: 1px;
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+.mod-lecturevideos-insights .lvi-curve span {
+    flex: 1 1 0;
+    background: var(--bs-success, #198754);
+    border-radius: 1px 1px 0 0;
+}

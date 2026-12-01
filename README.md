@@ -13,6 +13,9 @@ actually watched.
   gradebook item (off by default), optional "videos must be watched in order" and "no skipping ahead".
 - **Progress report** for teachers: one row per student with the overall bar under the name; expand a student to see
   every video's watched parts, percentage, time spent and when it was last watched.
+- **Video insights** (course "More" menu, or the button on any progress report): anonymous course-wide totals:
+  students per day, and for every video its viewers, how far they got, a "still watching" curve (like YouTube's
+  audience retention), where half the viewers have left, and rewatching. CSV download without names.
 - Uploaded files only (MP4/H.264 recommended). The video length is read from the file, so no ffmpeg is needed on the
   server. Preview images are optional.
 - Course reset clears progress; backup/restore and the Privacy API are supported.

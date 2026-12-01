@@ -120,6 +120,7 @@ $data = [
         ['complete' => $completecount, 'total' => count($rows), 'videos' => count($videos)]
     ),
     'backurl' => (new moodle_url('/mod/lecturevideos/view.php', ['id' => $cm->id]))->out(false),
+    'insightsurl' => (new moodle_url('/mod/lecturevideos/insights.php', ['id' => $course->id]))->out(false),
 ];
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('mod_lecturevideos/report', $data);

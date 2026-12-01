@@ -25,6 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['actions'] = 'Actions';
+$string['activitiesheading'] = 'By activity';
 $string['addvideo'] = 'Add video';
 $string['allowseek'] = 'Allow skipping ahead to parts not yet watched';
 $string['back'] = 'Back';
@@ -32,6 +33,11 @@ $string['captionfiles'] = 'Subtitles';
 $string['captionfiles_help'] = 'WebVTT subtitle files (.vtt), one per language. Name each file after its language: **en.vtt** for English, **es.vtt** for Spanish (or es_mx.vtt).
 
 Students whose Moodle language is Spanish see Spanish subtitles straight away. Everyone can switch subtitles on, off or to another language with the CC button in the player.';
+$string['colavgpercent'] = 'Avg watched';
+$string['colcurve'] = 'Still watching';
+$string['colhalfway'] = 'Half gone by';
+$string['colreachedmin'] = 'Reached minimum';
+$string['colviewers'] = 'Viewers';
 $string['complete'] = 'Complete';
 $string['completiondetail:each'] = 'Watch at least {$a}% of every video';
 $string['completiondetail:percent'] = 'Reach at least {$a}% average progress across the videos';
@@ -45,6 +51,11 @@ $string['completionpercent_help'] = 'Only parts of a video that were actually pl
 
 About 1% is usually lost to rounding at the very end of a video, so 100% is not recommended.';
 $string['confirmdeletevideo'] = 'Delete video "{$a}" and all progress stored for it?';
+$string['curvebar'] = '{$a->at}: {$a->percent}% of viewers';
+$string['curvehelp'] = 'Viewers = students who watched any part of the video. "Still watching" shows, for each slice of the video, what share of those viewers watched it (like YouTube audience retention); a dip in the middle marks a part many skipped, a bump marks a part they came back to. "Half gone by" is the point where fewer than half the viewers are still watching. Watch time includes rewatching; "1.4×" means parts were watched about 1.4 times on average.';
+$string['curvesummary'] = 'Share of viewers still watching: {$a->q1}% at a quarter, {$a->q2}% at halfway, {$a->q3}% at three quarters, {$a->end}% at the end';
+$string['dailyheading'] = 'Students who opened a video activity, per day';
+$string['downloadcsv'] = 'Download CSV (no names)';
 $string['duration'] = 'Length';
 $string['editvideo'] = 'Edit video';
 $string['enabled'] = 'Enabled';
@@ -52,6 +63,9 @@ $string['errorcaptionname'] = '"{$a}": name subtitle files after their language,
 $string['errorpercent'] = 'Enter a percentage from 1 to 100.';
 $string['gotochoose'] = 'Which video?';
 $string['gotonotfound'] = 'This video isn\'t part of your course yet. Ask your teacher if you need it.';
+$string['halfwaynever'] = 'Never';
+$string['insights'] = 'Video insights';
+$string['insightsintro'] = 'Anonymous totals for the {$a} students in this course (teachers are left out).';
 $string['invalidtrackingdata'] = 'Invalid video tracking data.';
 $string['lastwatched'] = 'Last watched';
 $string['lecturevideos:addinstance'] = 'Add a new Lecture videos activity';
@@ -71,6 +85,7 @@ $string['nostudents'] = 'No students are enrolled yet.';
 $string['notcomplete'] = 'Not yet';
 $string['notstarted'] = 'Not started';
 $string['novideos'] = 'No videos have been added yet.';
+$string['openactivity'] = 'Open activity';
 $string['overallprogress'] = 'Overall progress';
 $string['partswatched'] = 'Parts watched';
 $string['playlistsettings'] = 'Playback';
@@ -94,10 +109,15 @@ $string['resetprogress'] = 'Delete all video progress';
 $string['resumeautomatic'] = 'Continue from where the student left off';
 $string['resumefromstart'] = 'Always start from the beginning';
 $string['resumeplayback'] = 'Resume playback';
+$string['rewatchfactor'] = '{$a}×';
 $string['sequential'] = 'Videos must be watched in order';
 $string['statuscompleted'] = 'Watched';
 $string['statuslocked'] = 'Locked';
 $string['student'] = 'Student';
+$string['tileactiveweek'] = 'Students watching in the last 7 days';
+$string['tilereachedmin'] = 'Videos watched to the minimum (all students)';
+$string['tileviewers'] = 'Students who watched';
+$string['tilewatchtime'] = 'Total watch time';
 $string['videodeleted'] = 'Video deleted.';
 $string['videodescription'] = 'Description';
 $string['videofile'] = 'Video file';
@@ -107,6 +127,7 @@ $string['videoprogress'] = 'This video';
 $string['videosaved'] = 'Video saved.';
 $string['videoswatched'] = '{$a->done} of {$a->total} videos watched';
 $string['videotitle'] = 'Video title';
+$string['viewerscount'] = '{$a->viewers} viewers ({$a->percent}%)';
 $string['viewreport'] = 'Progress report';
 $string['watchedparts'] = 'Green = parts you have watched';
 $string['watchtime'] = 'Time spent';
